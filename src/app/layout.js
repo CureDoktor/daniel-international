@@ -15,7 +15,7 @@ const geistMono = localFont({
 });
 
 export const metadata = {
-  title: "Academy",
+  title: "Academy · IQ International",
   description: "Academy website",
 };
 

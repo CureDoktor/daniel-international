@@ -4,10 +4,10 @@ import Footer from "./components/Footer";
 
 export default function Home() {
   return (
-    <div>
-      {" "}
+    <div className="relative min-h-screen overflow-x-clip">
+      <div className="lab-grid lab-grid-fade pointer-events-none absolute inset-x-0 top-0 h-[900px]" />
       <Navbar />
-      <div className=" max-w-7xl px-3 md:px-0  items-center pb-20  m-auto">
+      <div className="relative m-auto max-w-7xl items-center px-4 pb-24 md:px-6">
         <Academy />
       </div>
       <Footer />

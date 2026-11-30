@@ -1,70 +1,44 @@
-import {
-  Disclosure,
-  DisclosureButton,
-  DisclosurePanel,
-  Menu,
-  MenuButton,
-  MenuItem,
-  MenuItems,
-} from "@headlessui/react";
-import { Bars3Icon, BellIcon, XMarkIcon } from "@heroicons/react/24/outline";
+import Reveal from "../lab/Reveal";
 
-function classNames(...classes) {
-  return classes.filter(Boolean).join(" ");
-}
+const navigation = [
+  { name: "Home", href: "#", current: true },
+  { name: "FAQ", href: "#", current: false },
+  { name: "IQ Report", href: "#", current: false },
+  { name: "About Us", href: "#", current: false },
+];
 
 export default function Footer() {
-  const navigation = [
-    { name: "Home", href: "#", current: true },
-    { name: "FAQ", href: "#", current: false },
-    { name: "IQ Report", href: "#", current: false },
-    { name: "About Us", href: "#", current: false },
-  ];
   return (
-    <Disclosure as="nav" className="bg-#F6F9FF max-w-7xl m-auto">
-      <div className="mx-auto px-2">
-        <div className="relative md:flex items-center justify-between md:h-[122px]">
-          <div className="md:flex flex-1 items-center justify-between ">
-            <div className="md:flex flex-shrink-0 items-center">
-              <img
-                alt="Academy Logo"
-                src="/images/Logo.svg"
-                className="m-auto h-8 w-auto mb-5 md:mb-0"
-              />
-            </div>
-            <div className="sm:block">
-              <div className="md:flex md:space-x-4 py-3 md:py-0">
-                {navigation.map((item) => (
-                  <div className="text-center py-3 md:py-0">
-                    <a
-                      key={item.name}
-                      href={item.href}
-                      aria-current={item.current ? "page" : undefined}
-                      className={classNames(
-                        item.current
-                          ? "text-[#191919] hover:text-[#FF932F]"
-                          : "text-[#191919] hover:text-[#FF932F]",
-                        "rounded-md px-3 py-2 text-lg transition-all font-semibold"
-                      )}
-                    >
-                      {item.name}
-                    </a>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+    <footer className="relative mt-10 overflow-hidden border-t border-line bg-white">
+      <div className="lab-dots pointer-events-none absolute inset-0 opacity-50" />
+      <div className="relative mx-auto max-w-7xl px-5 md:px-6">
+        <Reveal className="flex flex-col items-center justify-between gap-8 py-12 md:flex-row md:py-14">
+          <img alt="Academy Logo" src="/images/Logo.svg" className="h-8 w-auto" />
+          <ul className="flex flex-col items-center gap-1 md:flex-row md:gap-2">
+            {navigation.map((item) => (
+              <li key={item.name}>
+                <a
+                  href={item.href}
+                  aria-current={item.current ? "page" : undefined}
+                  className="group relative block px-3 py-2 text-[16px] font-semibold text-ink"
+                >
+                  {item.name}
+                  <span className="absolute inset-x-3 bottom-1 h-px origin-left scale-x-0 bg-signal transition-transform duration-300 ease-out group-hover:scale-x-100" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+        <div className="h-px w-full bg-line" />
+        <div className="flex flex-col items-center justify-between gap-3 py-6 text-muted md:flex-row-reverse md:py-8">
+          <a href="/privacy" className="transition-colors duration-200 hover:text-signal">
+            Privacy Policy
+          </a>
+          <p className="font-mono text-[12px] uppercase tracking-[0.12em]">
+            Copyright © 2024 IQ International
+          </p>
         </div>
       </div>
-      <div className="w-100 h-px bg-[#C1CFE973]"></div>
-      <div className="text-[#8893AC] md:flex flex-row-reverse justify-between md:font-medium py-5 md:py-10">
-        <div className="text-center py-3 md:py-0">
-          <a href="/privacy">Privacy Policy</a>
-        </div>
-        <p className="py-3 md:py-0 text-center">
-          Copyright © 2024 IQ International
-        </p>
-      </div>
-    </Disclosure>
+    </footer>
   );
 }
