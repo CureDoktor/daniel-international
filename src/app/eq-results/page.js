@@ -1,5 +1,5 @@
 "use client";
-import React from "react"; // Add this if it's missing
+import React from "react";
 import { useState, useEffect } from "react";
 import Navbartwo from "../components/Navbartwo";
 import CategoryScores from "../components/CategoryScores";
@@ -17,19 +17,15 @@ export default function Checkout() {
     setParsedTest(parsedTest);
   }, []);
 
-  // const {
-  //   emotionalResult,
-  //   selfResult,
-  //   socialResult,
-  //   relationshipResult,
-  //   adaptableResult,
-  //   totalResult,
-  // } = testResults(emotional, self, social, relationship, adaptable, totalScore);
-
   return (
-    <div>
+    <div className="relative overflow-x-clip">
+      <div className="lab-grid lab-grid-fade pointer-events-none absolute inset-x-0 top-0 h-[700px]" />
       <Navbartwo />
-      <div className="m-auto  max-w-full md:max-w-[1200px] my-10 p-5 mx-auto py-24 text-black">
+      <div className="relative mx-auto max-w-[1000px] px-4 pb-24 pt-12 text-ink md:pt-16">
+        <p className="lab-label">Report · Emotional intelligence</p>
+        <h1 className="mb-10 mt-2 text-[44px] font-semibold leading-none tracking-[-0.03em] md:text-[64px]">
+          Your EQ results
+        </h1>
         <CategoryScores
           emotionalResult={parsedTestResult.emotional}
           selfResult={parsedTestResult.self}

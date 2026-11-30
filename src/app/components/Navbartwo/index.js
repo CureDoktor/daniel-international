@@ -1,76 +1,46 @@
-import {
-  Disclosure,
-  DisclosureButton,
-  DisclosurePanel,
-  Menu,
-  MenuButton,
-  MenuItem,
-  MenuItems,
-} from "@headlessui/react";
-import { Bars3Icon, BellIcon, XMarkIcon } from "@heroicons/react/24/outline";
+"use client";
 import Image from "next/image";
-const navigation = [
-  { name: "Home", href: "#", current: true },
-  { name: "FAQ", href: "#", current: false },
-  { name: "IQ Report", href: "#", current: false },
-  { name: "About Us", href: "#", current: false },
-];
-
-function classNames(...classes) {
-  return classes.filter(Boolean).join(" ");
-}
+import { useEffect, useState } from "react";
 
 export default function Navbartwo() {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <div>
-      <div className=" border-b-2">
-        <div className="flex text-[16px] md:text-[18px] w-[350px] md:w-[450px] mx-auto text-center py-4">
-          <p className="pt-1 text-[#191919]">
-            <b>Michael</b> Just Bought his IQ Score!{" "}
+    <>
+      <div className="relative z-30 border-b border-line bg-ink text-white">
+        <div className="mx-auto flex items-center justify-center gap-2 py-2.5 text-[14px] md:text-[15px]">
+          <span className="live-dot relative inline-block h-1.5 w-1.5 rounded-full bg-mint" />
+          <p className="text-white/80">
+            <b className="text-white">Michael</b> Just Bought his IQ Score!{" "}
           </p>
-          <Image
-            src="/images/usa.svg"
-            className="px-2"
-            width={46}
-            height={34}
-          />
-          <p className="text-[#FF932F] pt-1 font-[600]">IQ 97</p>
+          <Image src="/images/usa.svg" alt="USA" className="h-4 w-auto" width={46} height={34} />
+          <p className="font-mono font-semibold text-signal">IQ 97</p>
         </div>
       </div>
-      <Disclosure as="nav" className="bg-#F6F9FF max-w-7xl m-auto">
-        <div className="mx-auto px-2">
-          <div className="relative flex items-center justify-between  h-[122px]">
-            <div className="absolute inset-y-0 left-0 flex items-center sm:hidden">
-              {/* Mobile menu button*/}
-            </div>
-            <div className="flex flex-1 items-center justify-between sm:items-stretch sm:justify-start">
-              <div className="flex flex-shrink-0 items-center">
-                <img
-                  alt="Academy Logo"
-                  src="/images/Logo.svg"
-                  className="h-8 w-auto hidden md:block"
-                />
-                <Image
-                  width={41}
-                  height={30}
-                  src="/images/logo-mobile.svg"
-                  className="block md:hidden"
-                />
-              </div>
-              <div className=" sm:ml-auto sm:block">
-                <div className="flex justify-center content-center space-x-2">
-                  <div className="text-[#FFA34D] rounded-full flex justify-center content-center font-[20px] bg-[#FFF6ED] w-[32px] h-[32px] text-center rounded">
-                    <p className="pt-1">J</p>
-                  </div>
-                  <p className="pt-1 text-[#191919] font-medium">
-                    james_dallas@mail.io
-                  </p>
-                </div>
-              </div>
-            </div>
+      <header className="sticky top-0 z-40 px-3 pt-3 md:px-6">
+        <nav
+          className={`mx-auto flex h-16 max-w-7xl items-center justify-between rounded-2xl border px-4 transition-[background-color,border-color,box-shadow] duration-300 ease-out md:px-6 ${
+            scrolled ? "border-line bg-white/75 shadow-card backdrop-blur-xl" : "border-transparent bg-transparent"
+          }`}
+        >
+          <div className="flex items-center">
+            <img alt="Academy Logo" src="/images/Logo.svg" className="hidden h-7 w-auto md:block" />
+            <Image width={41} height={30} alt="Academy Logo" src="/images/logo-mobile.svg" className="block md:hidden" />
           </div>
-        </div>
-      </Disclosure>
-    </div>
+          <div className="flex items-center gap-2 rounded-full border border-line bg-white/80 py-1 pl-1 pr-4">
+            <div className="grid h-8 w-8 place-items-center rounded-full bg-signal-soft font-semibold text-signal">
+              J
+            </div>
+            <p className="text-[14px] font-medium text-ink">james_dallas@mail.io</p>
+          </div>
+        </nav>
+      </header>
+    </>
   );
 }

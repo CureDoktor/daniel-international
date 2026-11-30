@@ -1,51 +1,45 @@
 "use client";
 import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 const AccordionCheckout = ({ title, content }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const reduce = useReducedMotion();
 
   return (
     <div className="w-full">
-      <div className="border-b border-gray-300">
+      <div className="border-b border-line">
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className={`w-full transition-all text-left py-5 font-medium text-gray-700 focus:outline-none flex justify-between py-5 items-center ${
-            isOpen ? " text-[#FF932F]" : " text-[#191919]"
-          }`}
+          aria-expanded={isOpen}
+          className="group flex w-full items-center justify-between gap-6 py-6 text-left focus:outline-none"
         >
-          <span
-            className={`${
-              isOpen ? "text-[#FF932F]" : "text-[#191919]"
-            } font-semibold transition-all text-[20px]`}
-          >
+          <span className={`text-[20px] font-semibold tracking-tight transition-colors duration-200 ${isOpen ? "text-signal" : "text-ink group-hover:text-ink/70"}`}>
             {title}
           </span>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className={`h-5 w-5 transform transition-transform duration-300 ${
-              isOpen ? "rotate-180 text-[#FF932F]" : ""
+          <span
+            className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border transition-[transform,border-color,color,background-color] duration-300 ease-out ${
+              isOpen ? "rotate-45 border-signal bg-signal text-white" : "border-line text-ink"
             }`}
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
           >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M19 9l-7 7-7-7"
-            />
-          </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-3.5 w-3.5">
+              <path strokeLinecap="round" d="M12 5v14M5 12h14" />
+            </svg>
+          </span>
         </button>
-        <div
-          className={`transition-max-height duration-500 ease-in-out overflow-hidden ${
-            isOpen ? "max-h-screen" : "max-h-0"
-          }`}
-        >
-          <p className=" text-[#8893AC] text-[16px] md:text-[18px] font-[400] pb-5">
-            {content}
-          </p>
-        </div>
+        <AnimatePresence initial={false}>
+          {isOpen && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={reduce ? { duration: 0 } : { duration: 0.32, ease: [0.23, 1, 0.32, 1] }}
+              className="overflow-hidden"
+            >
+              <p className="pb-6 text-[16px] font-[400] leading-relaxed text-muted md:text-[18px]">{content}</p>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </div>
   );
